@@ -692,16 +692,18 @@
     #cvSectors div { height: 40px; } #cvChart { height: 160px; }
   }
   @media (max-width: 380px) { body.city #hud { left: 8px; } }
+  @media (min-width: 410px) and (max-width: 640px) { body.city #settings { top: calc(6px + var(--age)); } body.city #helpBtn { top: calc(45px + var(--age)); } } /* wider phones: the gear beside the bar (1.11), fitHud leaves it the room */
   @media (max-height: 460px) {
-    body.city #settings { top: calc(50px + var(--age)); left: 56px; right: auto; } body.city #settings .menu-list { left: 0; right: auto; } body.city #helpBtn { top: calc(89px + var(--age)); left: 56px; right: auto; } /* clear of the card, and of the bar of the phone itself, on the right */
+    /* the gear and Help in the bottom right corner, under the cards (1.11), side by side: there is no height for one over the other */
+    body.city #settings { top: auto; bottom: 10px; right: 14px; } body.city #settings .menu-list { top: auto; bottom: calc(100% + 6px); max-height: calc(100vh - 56px); } body.city #settings .menu-list button { min-height: 30px; padding-block: 2px; } body.city #helpBtn { top: auto; bottom: 10px; right: 53px; }
     body.city #cellSide { top: calc(6px + var(--age)); width: 290px; }
-    body.city #cellMsg { top: calc(50px + var(--age)); left: 98px; right: 318px; width: fit-content; margin-left: auto; white-space: normal; text-align: center; }
+    body.city #cellMsg { top: calc(50px + var(--age)); left: 56px; right: 318px; width: fit-content; margin-left: auto; white-space: normal; text-align: center; }
     .hist-open #cvHist, .hist-open #cellView.chart ~ #histCard #cvHist { max-height: calc(100vh - 165px); }
     #cvSectors div { height: 32px; } #cvChart { height: 128px; }
   }
   @media (max-height: 460px) { body:not(.city) #cvSectors div { height: 26px; } body:not(.city) #cvChart { height: 104px; } body:not(.city) #cellSide { top: calc(50px + var(--age)); } body:not(.city) #settings { top: calc(10px + var(--age)); } body:not(.city) #helpBtn { top: calc(10px + var(--age)); right: 53px; } } /* the builder's card starts lower */
   @media (max-height: 460px) and (min-width: 820px) { body.city #urban { flex-direction: row; } }
-  @media (max-height: 460px) and (max-width: 739px) { body.city #cellSide { top: calc(48px + var(--age)); } body.city #cellMsg { top: calc(90px + var(--age)); left: 98px; } .hist-open #cvHist, .hist-open #cellView.chart ~ #histCard #cvHist { max-height: calc(100vh - 205px); } } /* no room for it beside the counters */
+  @media (max-height: 460px) and (max-width: 739px) { body.city #cellSide { top: calc(48px + var(--age)); } body.city #cellMsg { top: calc(90px + var(--age)); left: 56px; } .hist-open #cvHist, .hist-open #cellView.chart ~ #histCard #cvHist { max-height: calc(100vh - 205px); } } /* no room for it beside the counters */
   @media (max-height: 350px), (max-height: 460px) and (max-width: 739px) { #cvSectors div { height: 26px; } #cvChart { height: 104px; } }
 </style>
 <script src="vendor/three-0.187.0.js"></script>
@@ -925,7 +927,7 @@
       <button id="fullscreenBtn" aria-pressed="false" title="Fullscreen"><svg class="fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><svg class="fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg><span>Full screen</span></button>
       <button id="cityRebirthBtn" title="Rebirth: remove every settle and make the land rich again (Undo brings it back)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg><span>Rebirth</span></button>
     </div>
-    <div class="set-version" id="brand">City Builder LAB v1.10</div>
+    <div class="set-version" id="brand">City Builder LAB v1.11</div>
   </div>
 </div>
 
@@ -4106,11 +4108,11 @@ function drawAgeRow() {
   }
 }
 addEventListener('resize', () => { if (ageShown && !$('ageRow').hidden) drawAgeRow(); });
-// On a phone the bar is as wide as the screen allows (1.07), and on its side as far as the card: a million people fits.
+// On a phone the bar is as wide as the screen allows (1.07; from 410 on the gear stands beside it, 1.11), and on its side as far as the card: a million people fits.
 function fitHud() {
   const hud = $('hud'), w = hud.offsetWidth, low = (id, name) => { const b = $(id).getBoundingClientRect(); if (b.height) document.body.style.setProperty(name, `${Math.ceil(b.bottom)}px`); };
   if (!CITY || !phoneUi.matches || !w) return;
-  const room = innerWidth <= 640 ? innerWidth - 18 : innerWidth < 740 ? innerWidth - 28 : innerWidth - 332;
+  const room = innerWidth <= 640 ? innerWidth - (innerWidth < 410 ? 18 : 64) : innerWidth < 740 ? innerWidth - 28 : innerWidth - 332;
   hud.style.setProperty('--hud-fit', Math.min(0.78, room / w).toFixed(3));
   low('hud', '--hud-low'); low('urban', '--info-low'); // what stands under them (1.10)
 }
@@ -7593,6 +7595,7 @@ function setTool(t) {
   if (critters.length || critterFx.length || units.length || missiles.length || hero) startCritterLoop(); else placeBubbles(performance.now());
   // The build modes (Cell, Destroy) hide the Mesh / Water / Terrain cards and the status pill, and disable Properties.
   document.body.classList.toggle('cell-mode', cellTool(t));
+  fitHud(); // the row of the Age Level came or went, and moves the bar without changing its size
   const propsTitle = $('propsMenu').querySelector('.menu-title');
   if (cellTool(t)) {
     if (typeof closePropPanel === 'function') closePropPanel();
