@@ -78,9 +78,14 @@
   #settings .menu-list button { min-height: 36px; padding: 4px 8px; font-weight: 600; cursor: pointer; }
   #settings .set-title { padding: 4px 8px 5px; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); }
   #settings .menu-list button + button { margin-top: 2px; }
+  /* the City Builder's tools live here (1.10): only Demolish stays on the screen */
+  body.city #setTools { display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 6px; padding-top: 6px; border-top: 1px solid #eef2f6; }
+  #settings #setTools button { margin: 0; display: flex; align-items: center; justify-content: flex-start; gap: 7px; background: #f3f6f9; border: 0; border-radius: 8px; font-size: 13px; color: var(--ink); white-space: nowrap; }
+  #settings #setTools button::after { content: none; } #settings #setTools button[hidden] { display: none; } #settings #setTools button:disabled { opacity: 0.4; } #settings #setTools button:hover:not(:disabled) { background: #e8eef3; }
+  #setTools svg { width: 17px; height: 17px; flex: none; color: var(--muted); } #setTools #cityRebirthBtn { grid-column: 1 / -1; }
   #settings .set-version { margin-top: 5px; padding: 7px 8px 3px; border-top: 1px solid #eef2f6; font-size: 12px; color: #6f8799; } /* the version (1.07): it was at the bottom right */
-  /* Help (1.08): a button beside the gear; the game waits while it is open */
-  #helpBtn { position: fixed; z-index: 4; top: calc(14px + var(--age)); right: 62px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; display: none; align-items: center; justify-content: center; color: var(--muted);
+  /* Help (1.08): a button under the gear (1.10); the game waits while it is open */
+  #helpBtn { position: fixed; z-index: 3; top: calc(62px + var(--age)); right: 14px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; display: none; align-items: center; justify-content: center; color: var(--muted);
     background: rgba(255, 255, 255, 0.9); box-shadow: 0 2px 10px rgba(23, 64, 107, 0.12); cursor: pointer; touch-action: manipulation; }
   body.cell-mode #helpBtn { display: flex; }
   #helpBtn:hover { background: #fff; color: var(--ink); } #helpBtn svg { width: 20px; height: 20px; display: block; }
@@ -91,17 +96,37 @@
   #helpClose { width: 34px; height: 34px; margin: -6px -8px -6px 0; padding: 0; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; } #helpClose:hover { color: var(--ink); } #helpClose svg { width: 12px; height: 12px; }
   #helpDlg table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.35; }
   #helpDlg :is(th, td) { padding: 8px 6px; text-align: left; vertical-align: top; border-top: 1px solid #eef2f6; } #helpDlg thead th { border-top: 0; padding-top: 2px; font-size: 12px; color: var(--muted); } #helpDlg :is(th, td):first-child { padding-left: 0; }
-  #cellSide { top: calc(62px + var(--age)); right: 14px; width: 300px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  #cellSide { top: calc(110px + var(--age)); right: 14px; width: 300px; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
   :root { --glass: rgba(255, 255, 255, 0.8); }
   #cellSide > .card { pointer-events: auto; background: var(--glass); }
-  /* X (1.07): closes the card, and the cell stays selected. A small pill in its top left corner (1.08): on the corner outside, it lay over the card and the gear */
-  #cvClose { position: absolute; z-index: 1; top: 7px; left: 8px; width: 26px; height: 17px; padding: 0; border: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: #e6ecf1; color: #55687a; cursor: pointer; touch-action: manipulation; }
-  #cvClose::after { content: ''; position: absolute; inset: -8px -6px -10px -10px; } #cvClose:hover { background: #d7e0e8; color: var(--ink); } #cvClose svg { width: 8px; height: 8px; display: block; }
-  #cellView .cv-name { padding-left: 23px; } #cellView.market #cvAge { font-size: 13px; letter-spacing: 0.02em; } #cellView.market .cv-head { gap: 4px; } /* the longest name, beside three pills */
+  /* Folding (1.10, Ricardo's drawing): the triangle leaves only the name of the cell; the History folds the same way */
+  #cvFold { position: absolute; z-index: 1; top: 6px; right: 6px; width: 24px; height: 24px; display: grid; place-items: center; touch-action: manipulation; } #cvFold::after { content: ''; position: absolute; inset: -8px -8px -6px -6px; }
+  #cellView { position: relative; } #cellView .cv-head { padding-right: 20px; }
+  #cellView.folded > :is(.cv-row, .cv-foot, #cvSeals, #cvSealView), #cellView.folded :is(.cv-rich-wrap, #cvStars) { display: none; }
+  #cellView.folded .cv-head { margin-bottom: 0; cursor: pointer; } #cellView.folded #cvAge { margin-top: 0; }
+  #cvAtk { margin-top: 2px; font-size: 12.5px; font-weight: 600; color: #e03131; } #cvAtk[hidden] { display: none; }
+  /* The tabs of a cell (1.10): what only this kind of settle has. Today the Investment Chart of a Financial District */
+  #cvTabs { display: flex; margin: -4px 22px 8px -4px; border-bottom: 1px solid #cddae4; } #cvTabs[hidden] { display: none; }
+  #cvTabs button { flex: 0 1 auto; min-height: 30px; padding: 4px 8px; border: 0; border-bottom: 2.5px solid transparent; margin-bottom: -1px; border-radius: 0; background: none; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; color: #64798b; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+  #cvTabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: #35b6ea; }
+  #cvTabs button.attack { color: #e03131; animation: tabAttack 0.6s ease-in-out infinite alternate; } @keyframes tabAttack { to { opacity: 0.35; } }
+  #cellView.market #cvAge { display: none; } #cellView.market.folded #cvTabs { margin-bottom: -4px; border-bottom: 0; } #cellView.market.folded .cv-head { display: none; }
+  #cellView.chart > :is(.cv-head, .cv-foot, #cvSeals), #cellView.chart :is(#cvClocks, #cvClock) { display: none; } #cellView.chart .cv-row { grid-template-columns: 32px 1fr; row-gap: 2px; }
+  /* A Seal seen closely (1.10): it takes the place of the clock, the Seals and the pills; what it does, and its price or Active */
+  #cvSealView { position: relative; display: grid; grid-template-columns: 74px 1fr; grid-template-rows: auto 1fr auto; gap: 3px 10px; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; background: rgba(215, 224, 232, 0.75); } #cvSealView[hidden] { display: none; }
+  #cellView.seal-open > :is(.cv-row, .cv-foot, #cvSeals) { display: none; } #cellView.seal-open .cv-name { cursor: pointer; }
+  .sv-pic { --d: 44px; grid-row: 1 / 3; } .sv-pic .seal-disc { margin: 0 auto; }
+  .sv-name { grid-row: 3; align-self: center; text-align: center; font-size: 11px; line-height: 1.15; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+  .sv-text { grid-column: 2; grid-row: 1 / 3; margin: 0; padding-right: 26px; font-size: 13px; line-height: 1.35; color: var(--ink); }
+  .sv-back { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--ink); display: grid; place-items: center; cursor: pointer; touch-action: manipulation; } .sv-back:hover { background: rgba(255, 255, 255, 0.6); } .sv-back svg { width: 17px; height: 17px; }
+  #cvSealView .sv-buy { grid-column: 2; grid-row: 3; justify-self: end; min-height: 28px; position: relative; min-width: 66px; justify-content: center; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px #9fb0be; border-radius: 999px; touch-action: manipulation; }
+  .sv-buy::after { content: ''; position: absolute; inset: -8px; }
+  #cvSealView .sv-buy.active { background: #e3f4e2; color: #23742c; box-shadow: none; cursor: default; font-size: 13px; }
+
   /* City Builder (the public, play-only edition): the editing controls are gone */
   body.city .builder-only { display: none !important; }
-  /* City Builder layout (every device): the budget, Play | Pause and population top left; under them a column of
-     icon buttons (Build, Destroy, Rebirth, Fullscreen) replaces the Mode / Camera menus and the Add / Destroy cards */
+  /* City Builder layout (every device): the budget, Play | Pause and population top left; under them Demolish alone (1.10): a tap
+     enters, another one goes back to building. Rebirth, Center, Fullscreen, Undo and Redo are in the settings */
   .city-only { display: none !important; }
   body.city #leftCol { display: none !important; }
   body.city #hud { left: 14px; transform: none; }
@@ -113,6 +138,7 @@
   #cityTools button[aria-pressed='true'] { color: var(--accent); background: #fff; box-shadow: 0 0 0 2px var(--accent), 0 2px 10px rgba(23, 64, 107, 0.12); }
   #cityTools button[hidden] { display: none; }
   #cityTools svg { width: 20px; height: 20px; display: block; }
+  body.city #actions { display: none; }
   #fullscreenBtn .fs-exit { display: none; }
   #fullscreenBtn[aria-pressed='true'] .fs-exit { display: block; }
   #fullscreenBtn[aria-pressed='true'] .fs-enter { display: none; }
@@ -123,7 +149,7 @@
   #cellView dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
   #cvRich.poor { color: #8a6236; }
   /* History: its own card below the Cell View, folded by default (0.41); newest on top, clock:tick on the right; scrolls once it is long */
-  #cvHist { list-style: none; margin: 0; padding: 0; max-height: min(240px, calc(100vh - 340px - var(--age))); overflow-y: auto; font-size: 12.5px; }
+  #cvHist { list-style: none; margin: 0; padding: 0; max-height: min(240px, calc(100vh - 388px - var(--age))); overflow-y: auto; font-size: 12.5px; }
   #cvHist li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid #eef2f6; }
   #cvHist li:first-child { border-top: 0; }
   #cvHist .when { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
@@ -148,13 +174,7 @@
   #broker svg { width: 16px; height: 16px; color: #1c7ed6; }
   #broker.none { opacity: 0.45; cursor: default; }
   #brokerValue { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  /* Pollution (0.33): the settles hit by corporate smog so far, beside the vault; faded at 0 */
-  #pollution { display: flex; align-items: center; gap: 6px; color: var(--ink); cursor: default; }
-  #pollution[hidden] { display: none; }
-  #pollution svg { width: 18px; height: 18px; color: #4a4843; }
-  #pollution.none { opacity: 0.45; }
-  #pollutionValue { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  /* one strip for the four (0.75), like the urban spots: over the land they were hard to read */
+  /* one strip for the three (0.75; the pollution stands beside the badlands since 1.10), like the urban spots: over the land they were hard to read */
   #counts { display: flex; gap: 14px; align-items: stretch; padding: 0 13px; border-radius: 10px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 2px 10px rgba(23, 64, 107, 0.12); }
   #counts[hidden] { display: none; }
   @media (min-width: 1000px) { /* the builder: centred while it fits, else it starts right after the menus */
@@ -167,7 +187,7 @@
     --cube-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.500 17.500 5.750 10 10 2.500 5.750z' fill='%23ff8a8a'/%3E%3Cpath d='M2.500 5.750 10 10v8.500l-7.500-4.250z' fill='%23f04444'/%3E%3Cpath d='M17.500 5.750 10 10v8.500l7.500-4.250z' fill='%23b81f1f'/%3E%3Cpath d='M10 1.500 17.500 5.750v8.500L10 18.500l-7.500-4.250v-8.500z' fill='none' stroke='%235c1010' stroke-width='1.300' stroke-linejoin='round'/%3E%3C/svg%3E"); }
   /* Cell View (0.27): the age is the title; pills to collect richness and to evolve or heal */
   #cellView .cv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  #cvAge { font-size: 14.5px; color: var(--ink); margin: 4px 0 0; }
+  #cvAge { font-size: 13px; letter-spacing: 0.02em; color: var(--ink); margin: 5px 0 0; } /* 14.5 until 1.08: the longest name has to fit beside its three pills */
   #cellView .cv-rich-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
   #cellView .cv-row { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; font-size: 13px; }
   #cellView #cvClocks { height: 18px; line-height: 18px; }
@@ -205,7 +225,7 @@
   .cv-pill.reservoir { background: #2e8b3d; color: #fff; }
   .cv-pill.short { opacity: 0.45; }
   /* The market (0.97): a Financial District's board, in the clock's own two columns, so that its ticks fall under the clock's */
-  #cvRisk { grid-column: 1 / -1; grid-row: 2; display: flex; justify-content: flex-end; align-items: center; font-size: 12.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  #cvRisk { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; min-height: 30px; padding-left: 4px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
   #cvRisk[hidden], #cvSectors[hidden], #cvChart[hidden] { display: none; }
   #cvRiskN { color: var(--ink); }
   #cvSectors { grid-column: 1 / -1; grid-row: 3; display: flex; flex-direction: column; }
@@ -236,28 +256,24 @@
   #cvDots .bet.won em, #cvDots .bet.lost em { animation: none; }
   @keyframes betWon { 40% { transform: scale(1.18); } } @keyframes betLost { to { background: #f08a8a; } }
   @media (prefers-reduced-motion: reduce) { #cvDots .bet, #cvDots .bet em { animation: none !important; } }
-  #cellView.market #cvClocks { min-width: 40px; }
-  /* The lock of the chart (1.04), at its bottom right (1.07); the pills share its row */
-  #cvLock { grid-column: 2; grid-row: 4; justify-self: end; z-index: 1; width: 36px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  /* The lock of the chart (1.04), at its top right (1.10) */
+  #cvLock { grid-column: 2; grid-row: 1; justify-self: end; z-index: 1; width: 36px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; }
   #cvLock[hidden] { display: none; } #cvLock svg { width: 18px; height: 18px; } #cvLock:hover { background: #eef3f7; } #cvLock[aria-pressed='true'] { background: var(--accent); color: #fff; }
-  #cellView.market .cv-foot { margin-top: -32px; min-height: 32px; padding-right: 44px; pointer-events: none; } #cellView.market .cv-foot > * { pointer-events: auto; } #cellView.market #cvActs { margin-top: 0; }
-  #cellView.market ~ #histCard #cvHist { max-height: max(90px, min(240px, calc(100vh - 560px - var(--age)))); }
+  #cellView.chart ~ #histCard #cvHist { max-height: max(90px, min(240px, calc(100vh - 468px - var(--age)))); }
   .cv-foot { display: flex; align-items: flex-end; }
   #cvCoord { margin: 6px 0 0 auto; padding-left: 8px; font-size: 11.5px; line-height: 14px; color: var(--muted); opacity: 0.75; white-space: nowrap; font-variant-numeric: tabular-nums; } /* the cell, as the activity log writes it (0.88) */
   #cvActs { display: flex; gap: 8px; margin-top: 10px; }
   #cvActs[hidden] { display: none; }
-  /* Seals (1.05): medallions in four quarters, gray while not owned, with their price under them */
+  /* Seals (1.05): medallions in four quarters, gray while not owned; a tap opens one (1.10) */
   #cvSeals { display: flex; flex-wrap: wrap; gap: 5px 4px; margin-top: 9px; }
   #cvSeals[hidden] { display: none; }
-  .seal-slot { --d: 24px; width: 32px; padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; touch-action: manipulation; }
-  .seal-slot:hover { background: none; } .seal-slot.own { cursor: default; }
+  .seal-slot { --d: 28px; width: 34px; padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; touch-action: manipulation; }
+  .seal-slot:hover { background: none; }
   .seal-disc { position: relative; display: block; width: var(--d); height: var(--d); margin: 0 auto; border-radius: 50%; overflow: hidden; background: conic-gradient(var(--seal) calc(var(--n) * 90deg), #c3cdd6 0); }
   .seal-disc i { position: absolute; inset: calc(var(--d) / 7); border-radius: 50%; background: #c3cdd6; display: grid; place-items: center; color: #6c7b8a; }
   .seal-disc svg { width: calc(var(--d) / 2); height: calc(var(--d) / 2); display: block; }
   .own .seal-disc i, .seal-up .seal-disc i { background: var(--seal); color: var(--glyph, #fff); }
   .own.white .seal-disc, .seal-up.white .seal-disc { box-shadow: inset 0 0 0 1.5px #d92020; }
-  .seal-slot b { display: grid; place-items: center; width: 24px; height: 24px; margin: 1px auto 0; background: center / contain no-repeat var(--cube); font-size: 11.5px; line-height: 1; font-weight: 800; color: #fff; -webkit-text-stroke: 2.5px #14532a; paint-order: stroke fill; font-variant-numeric: tabular-nums; } /* the price, on the cube of richness (1.08): a bare number read as the uses left */
-  .seal-slot b:empty { background: none; }
   .seal-up { --d: 30px; position: absolute; left: 0; top: 0; margin: -15px 0 0 -15px; filter: drop-shadow(0 2px 4px rgba(23, 64, 107, 0.35)); } /* a used one flies up from its settle */
   .cv-rich-line { display: flex; align-items: center; gap: 5px; }
   .cv-rich-line .cv-pill { padding: 2px 7px; gap: 4px; } /* room for a long title beside Poor (Heal) (Richness) */
@@ -267,16 +283,14 @@
   #budget { display: flex; gap: 7px; align-items: flex-end;
     background: rgba(255, 255, 255, 0.9); border-radius: 10px; padding: 6px 10px 8px; box-shadow: 0 2px 10px rgba(23, 64, 107, 0.12); }
   #budget[hidden] { display: none; }
-  /* Play | Pause (Cell and Demolish modes), left of the budget: paused, it turns orange and shows Play */
-  #playPause { width: 40px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--ink);
-    background: rgba(255, 255, 255, 0.9); border: 0; border-radius: 10px; box-shadow: 0 2px 10px rgba(23, 64, 107, 0.12); cursor: pointer; }
+  /* Play | Pause (Cell and Demolish modes), beside the budget: one button, both signs, and the one that is on is lit (1.10) */
+  #playPause { width: 64px; padding: 0; display: flex; align-items: stretch; color: #a3b1bd; overflow: hidden;
+    background: rgba(255, 255, 255, 0.9); border: 0; border-radius: 10px; box-shadow: 0 2px 10px rgba(23, 64, 107, 0.12); cursor: pointer; touch-action: manipulation; }
   #playPause[hidden] { display: none; }
   #playPause:hover { background: #fff; }
+  #playPause span { flex: 1; display: grid; place-items: center; } #playPause .pp-pause { border-left: 1px solid #d5dfe7; }
   #playPause svg { width: 16px; height: 16px; display: block; }
-  #playPause .pp-play { display: none; }
-  #playPause.paused { background: var(--accent); color: #fff; }
-  #playPause.paused .pp-play { display: block; }
-  #playPause.paused .pp-pause { display: none; }
+  #playPause:not(.paused) .pp-play { color: #23a03a; background: #e2f6e3; } #playPause.paused .pp-pause { color: #8a5a00; background: #ffe08a; }
   /* critters' speech bubbles, over the 3D view at each critter's head */
   /* Collected richness (0.35): a chain of numbers flies from the richness pill to the vault */
   #richChain { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
@@ -646,7 +660,7 @@
     #cellMsg { top: calc(122px + var(--age)); left: 10px; right: 10px; white-space: normal; text-align: center; }
     body.city #addCard { display: none !important; }
     #leftCol { width: auto; max-width: calc(100vw - 28px); }
-    #settings { top: calc(10px + var(--age)); right: 10px; } #helpBtn { top: calc(10px + var(--age)); right: 49px; }
+    #settings { top: calc(10px + var(--age)); right: 10px; } #helpBtn { top: calc(10px + var(--age)); right: 49px; } /* the builder's: beside it, its top bar is lower */
   }
   /* Phones, upright or on their side (1.07): the row of the Age Level is light, the buttons are smaller and in one column, Undo and
      Redo stand under the budget as icons (they and the version took the bottom of the screen, and pushed everything up) */
@@ -654,51 +668,41 @@
     body.cell-mode { --age: 16px; }
     #ageRow { top: 2px; height: 18px; background: linear-gradient(90deg, rgba(255, 255, 255, 0) 12%, rgba(255, 255, 255, 0.38) 32%, rgba(255, 255, 255, 0.38) 68%, rgba(255, 255, 255, 0) 88%); }
     #ageRow span { text-shadow: 0 0 3px rgba(255, 255, 255, 0.9), 0 0 6px rgba(255, 255, 255, 0.7); }
-    #counts { display: grid; grid-template-columns: auto auto auto; gap: 1px 4px; padding: 2px 7px; justify-content: start; align-content: center; }
-    #counts > div { gap: 4px; } #broker { grid-area: 2 / 2; padding: 0 3px; gap: 2px; border-width: 1px; } #broker svg { width: 11px; height: 11px; } #popValue, #vaultValue, #brokerValue, #pollutionValue { font-size: 13px; } #pollution svg { width: 16px; height: 16px; } /* two lines: the population and the Urban Level, then the vault, the Broker and the pollution */
-    #population { grid-area: 1 / 1 / 2 / 4; } #vault { grid-area: 2 / 1; } #pollution { grid-area: 2 / 3; }
+    #counts { display: grid; grid-template-columns: auto auto; gap: 1px 6px; padding: 2px 7px; justify-content: start; align-content: center; }
+    #counts > div { gap: 4px; } #broker { grid-area: 2 / 2; padding: 0 3px; gap: 2px; border-width: 1px; } #broker svg { width: 11px; height: 11px; } #popValue, #vaultValue, #brokerValue { font-size: 13px; } /* two lines: the population, then the vault and the Broker */
+    #population { grid-area: 1 / 1 / 2 / 3; } #vault { grid-area: 2 / 1; }
     #cityTools button, #settings .menu-title, #helpBtn { width: 34px; height: 34px; border-radius: 9px; } #cityTools svg, #settings .menu-title svg, #helpBtn svg { width: 17px; height: 17px; }
     body.city #cityTools { top: calc(50px + var(--age)); gap: 5px; }
-    #cityTools button, body.city #actions button { position: relative; } #cityTools button::after, body.city #actions button::after { content: ''; position: absolute; inset: -2.5px; } /* the gaps take taps too */
+    #cityTools button { position: relative; } #cityTools button::after { content: ''; position: absolute; inset: -4px; }
     body.city #hud { top: calc(6px + var(--age)); gap: 6px; transform: scale(var(--hud-fit, 0.78)); transform-origin: top left; } /* fitHud */
-    body.city #actions { top: calc(50px + var(--age)); bottom: auto; left: 52px; right: auto; gap: 5px; }
-    body.city #actions button { width: 34px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 9px; background: rgba(255, 255, 255, 0.9); color: var(--muted); }
-    body.city #actions .builder-only { display: none !important; }
-    body.city #actions svg { display: block; } body.city #actions span { display: none; }
     body.city #urban { bottom: 10px; }
     #settings .menu-list { max-height: calc(100vh - 116px); overflow-y: auto; }
     .help-in { padding: 12px; } #helpDlg table { font-size: 12px; } #helpDlg :is(th, td) { padding: 6px 4px; }
     #cellSide { gap: 6px; } #cvHist { padding-right: 9px; } /* the bar that scrolls lies over the list */
-    .hist-open #cellView > :is(.cv-row, .cv-foot, #cvSeals), .hist-open #cellView.market > .cv-row { display: none; } .hist-open #cellView .cv-head { margin-bottom: 0; } /* the History takes the place of what the card shows */
   }
   @media (max-width: 640px) {
-    body.city #cityTools { left: 10px; }
-    body.city :is(#settings, #helpBtn) { top: calc(50px + var(--age)); }
-    body.city #cellMsg { top: calc(90px + var(--age)); left: 52px; right: 52px; }
-    body.city #cellSide { bottom: 80px; }
-    .hist-open #cvHist, .hist-open #cellView.market ~ #histCard #cvHist { max-height: min(34vh, calc(100vh - 465px)); }
+    /* upright (1.10, Ricardo's drawing): the settles of each kind go under the budget, beside the gear; Demolish under them; the card and the History at the bottom */
+    body.city #urban { top: calc(var(--hud-low, 62px) + 6px); bottom: auto; left: 10px; right: 50px; gap: 4px; }
+    body.city .urban-line { flex-wrap: wrap; gap: 4px; } body.city .urban-line .urban-spot { min-width: 36px; }
+    body.city #settings { top: calc(var(--hud-low, 62px) + 6px); } body.city #helpBtn { top: calc(var(--hud-low, 62px) + 45px); right: 10px; }
+    body.city #cityTools { top: calc(var(--info-low, 128px) + 6px); left: 10px; }
+    body.city #cellMsg { top: calc(var(--info-low, 128px) + 6px); left: 52px; right: 52px; }
+    body.city #cellSide { bottom: 10px; }
+    .hist-open #cvHist, .hist-open #cellView.chart ~ #histCard #cvHist { max-height: min(34vh, calc(100vh - 340px)); }
     #cvSectors div { height: 40px; } #cvChart { height: 160px; }
-    #cellView.market .cv-head { margin-bottom: 6px; }
-  }
-  @media (max-width: 640px) and (max-height: 755px) { /* a short one: with the chart open, the settle spots give it their place */
-    body.city.chart-open #urban { display: none; } body.city.chart-open #cellSide { bottom: 10px; }
-    #cvSectors div { height: 34px; } #cvChart { height: 136px; }
   }
   @media (max-width: 380px) { body.city #hud { left: 8px; } }
   @media (max-height: 460px) {
-    body.city #actions { left: 56px; }
-    body.city #settings { top: calc(50px + var(--age)); left: 134px; right: auto; } body.city #settings .menu-list { left: 0; right: auto; } body.city #helpBtn { top: calc(50px + var(--age)); left: 173px; right: auto; } /* clear of the card, and of the bar of the phone itself, on the right */
+    body.city #settings { top: calc(50px + var(--age)); left: 56px; right: auto; } body.city #settings .menu-list { left: 0; right: auto; } body.city #helpBtn { top: calc(89px + var(--age)); left: 56px; right: auto; } /* clear of the card, and of the bar of the phone itself, on the right */
     body.city #cellSide { top: calc(6px + var(--age)); width: 290px; }
-    body.city #cellMsg { top: calc(50px + var(--age)); left: 215px; right: 318px; width: fit-content; margin-left: auto; white-space: normal; text-align: center; }
-    .hist-open #cvHist, .hist-open #cellView.market ~ #histCard #cvHist { max-height: calc(100vh - 165px); }
-    #cellView.market .cv-head { margin-bottom: 4px; } #cvSectors div { height: 32px; } #cvChart { height: 128px; }
-    #cellView.market #cvSeals { position: absolute; top: 44px; right: calc(100% + 8px); width: 92px; margin: 0; padding: 10px 12px 6px; background: var(--glass); border-radius: 12px; box-shadow: 0 2px 10px rgba(23, 64, 107, 0.12); } /* beside the chart, which fills the height */
+    body.city #cellMsg { top: calc(50px + var(--age)); left: 98px; right: 318px; width: fit-content; margin-left: auto; white-space: normal; text-align: center; }
+    .hist-open #cvHist, .hist-open #cellView.chart ~ #histCard #cvHist { max-height: calc(100vh - 165px); }
+    #cvSectors div { height: 32px; } #cvChart { height: 128px; }
   }
   @media (max-height: 460px) { body:not(.city) #cvSectors div { height: 26px; } body:not(.city) #cvChart { height: 104px; } body:not(.city) #cellSide { top: calc(50px + var(--age)); } body:not(.city) #settings { top: calc(10px + var(--age)); } body:not(.city) #helpBtn { top: calc(10px + var(--age)); right: 53px; } } /* the builder's card starts lower */
   @media (max-height: 460px) and (min-width: 820px) { body.city #urban { flex-direction: row; } }
-  @media (max-height: 460px) and (max-width: 739px) { body.city #cellSide { top: calc(48px + var(--age)); } body.city #cellMsg { top: calc(90px + var(--age)); left: 95px; } .hist-open #cvHist, .hist-open #cellView.market ~ #histCard #cvHist { max-height: calc(100vh - 205px); } } /* no room for it beside the counters */
+  @media (max-height: 460px) and (max-width: 739px) { body.city #cellSide { top: calc(48px + var(--age)); } body.city #cellMsg { top: calc(90px + var(--age)); left: 98px; } .hist-open #cvHist, .hist-open #cellView.chart ~ #histCard #cvHist { max-height: calc(100vh - 205px); } } /* no room for it beside the counters */
   @media (max-height: 350px), (max-height: 460px) and (max-width: 739px) { #cvSectors div { height: 26px; } #cvChart { height: 104px; } }
-  @media (max-height: 320px) { body.city #cityTools { display: grid !important; grid-template-columns: 34px 34px; } body.city #actions { left: 95px; } body.city #settings { left: 173px; } body.city #helpBtn { left: 212px; } body.city #cellMsg { left: 254px; } }
 </style>
 <script src="vendor/three-0.187.0.js"></script>
 </head>
@@ -916,7 +920,12 @@
       <button data-flow="selected" aria-pressed="false" title="Nothing until a cell is selected, then its richness flow">Selected cell only</button>
       <button data-flow="never" aria-pressed="false" title="No richness flow, selected or not">Never</button>
     </div>
-    <div class="set-version" id="brand">City Builder LAB v1.08</div>
+    <div class="city-only" id="setTools" role="group" aria-label="Tools">
+      <button id="centerBtn" title="Center the view: back to the starting view"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.500V5M8 11v3.500M1.500 8H5M11 8h3.500"/><circle cx="8" cy="8" r="1" fill="currentColor"/></svg><span>Center view</span></button>
+      <button id="fullscreenBtn" aria-pressed="false" title="Fullscreen"><svg class="fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><svg class="fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg><span>Full screen</span></button>
+      <button id="cityRebirthBtn" title="Rebirth: remove every settle and make the land rich again (Undo brings it back)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg><span>Rebirth</span></button>
+    </div>
+    <div class="set-version" id="brand">City Builder LAB v1.10</div>
   </div>
 </div>
 
@@ -937,8 +946,7 @@
 <div id="ageRow" role="status" hidden></div>
 <div class="ui" id="hud">
   <button id="playPause" hidden aria-pressed="false" aria-label="Pause" title="Pause (P)">
-    <svg class="pp-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg>
-    <svg class="pp-play" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L5.7 1.9a.8.8 0 0 0-1.2.7z"/></svg>
+    <span class="pp-play"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6v10.8a.8.8 0 0 0 1.2.7l8.6-5.4a.8.8 0 0 0 0-1.4L5.7 1.9a.8.8 0 0 0-1.2.7z"/></svg></span><span class="pp-pause"><svg viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3.2" height="11" rx="1"/><rect x="9.3" y="2.5" width="3.2" height="11" rx="1"/></svg></span>
   </button>
   <div id="budget" hidden aria-label="Budget"></div>
   <div id="counts">
@@ -954,26 +962,19 @@
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 12.500 6 7.500l3 2.500 5.500-6.500M10.500 3.500h4v4"/></svg>
     <span id="brokerValue">0</span>
   </button>
-  <div id="pollution" class="none" hidden aria-label="Pollution" title="Pollution: settles hit by corporate smog">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4.6 9.500a2.700 2.700 0 0 1-.2-5.400 3.700 3.700 0 0 1 7-.6 3 3 0 0 1 .3 6z"/><path d="M2.500 12h7M12 12h1.500M5 14.500h7.500"/></svg>
-    <div id="pollutionValue">0</div>
-  </div>
   </div>
 </div>
 
 <div class="ui city-only" id="cityTools" role="group" aria-label="Tools">
-  <button data-tool="cell" aria-pressed="false" aria-label="Build" title="Build (C): tap a cell to add a settle, tap a settle to see it"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 8 8 3l5.5 5"/><path d="M4 7v6.5h8V7"/></svg></button>
-  <button data-tool="demolish" aria-pressed="false" aria-label="Demolish" title="Demolish (R): tap a settle to have it demolished; tap it again to call it off"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg></button>
-  <button id="cityRebirthBtn" aria-label="Rebirth" title="Rebirth: remove every settle and make the land rich again (Undo brings it back)"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="5.5"/></svg></button>
-  <button id="centerBtn" aria-label="Center the view" title="Center the view: back to the starting view"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.500V5M8 11v3.500M1.500 8H5M11 8h3.500"/><circle cx="8" cy="8" r="1" fill="currentColor"/></svg></button>
-  <button id="fullscreenBtn" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen"><svg class="fs-enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg><svg class="fs-exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5"/></svg></button>
+  <button data-tool="demolish" aria-pressed="false" aria-label="Demolish" title="Demolish (R): tap a settle to have it demolished; tap it again to call it off. Tap this button again to go back to building"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5"/></svg></button>
 </div>
 
 <div class="ui" id="cellSide" hidden>
 <section class="card" id="cellView" hidden aria-label="Cell View">
-  <button id="cvClose" aria-label="Close the card (the cell stays selected)"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M1.500 1.500l7 7M8.500 1.500l-7 7"/></svg></button>
+  <button class="fold" id="cvFold" aria-expanded="true" aria-label="Fold the card">▲</button>
+  <div id="cvTabs" role="tablist" aria-label="Views of this settle" hidden></div>
   <div class="cv-head">
-    <div class="cv-name"><h2 id="cvAge"></h2><div id="cvStars" role="img" hidden></div></div>
+    <div class="cv-name"><h2 id="cvAge"></h2><div id="cvAtk" hidden>Under attack!</div><div id="cvStars" role="img" hidden></div></div>
     <div class="cv-rich-wrap">
       <div class="cv-rich-line"><span id="cvPoor" hidden>Poor</span><button class="cv-pill heal" id="cvHeal" hidden></button><button class="cv-pill give" id="cvGive" aria-label="Give it 1 richness point from the vault" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.8" y="2" width="12.4" height="10.8" rx="1.8"/><circle cx="8" cy="7.4" r="2.5"/><path d="M8 4.9v1.4M8 8.500v1.400M5.500 7.400h1.400M9.100 7.400h1.400M4 12.800v1.400M12 12.800v1.400"/></svg></button><button class="cv-pill rich" id="cvRichBtn" aria-label="Collect this cell's richness into the vault"><span class="rich-icon"></span><span id="cvRich"></span></button></div>
       <div id="cvNext" role="img" hidden>Next <span id="cvNextCost"></span><span class="rich-icon"></span></div>
@@ -988,8 +989,9 @@
     <div id="cvChart" hidden></div>
     <button id="cvLock" aria-label="Lock the Investment Chart" aria-pressed="" hidden></button>
   </div>
-  <div class="cv-foot"><div id="cvActs" hidden><button class="cv-pill" id="cvAct" hidden></button><button class="cv-pill military" id="cvMil" hidden></button><button class="cv-pill reservoir" id="cvRes" hidden></button></div><span class="builder-only" id="cvCoord"></span></div>
   <div id="cvSeals" role="group" aria-label="Seals" hidden></div>
+  <div class="cv-foot"><div id="cvActs" hidden><button class="cv-pill" id="cvAct" hidden></button><button class="cv-pill military" id="cvMil" hidden></button><button class="cv-pill reservoir" id="cvRes" hidden></button></div><span class="builder-only" id="cvCoord"></span></div>
+  <div id="cvSealView" role="group" hidden><div class="sv-pic"></div><div class="sv-name"></div><p class="sv-text"></p><button class="sv-back" aria-label="Back to the card"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.500 3l-3 3 3 3M2.500 6h7a3.500 3.500 0 0 1 0 7H6"/></svg></button><button class="cv-pill sv-buy"></button></div>
 </section>
 <section class="card folded" id="histCard" aria-label="History">
   <div class="card-head"><h2>History</h2><button class="fold" aria-expanded="false" aria-label="Unfold History">▲</button></div>
@@ -1518,6 +1520,11 @@ const SEALS = { // in the order of the card: [name, colour, icon]
   poverty: ['Poverty Seal', '#2f9e44', '<path d="M8 1.800 13.500 5v6L8 14.200 2.500 11V5zM2.500 5 8 8.200 13.500 5M8 8.200v6"/>'],
   health: ['Health Seal', '#ffffff', '<path fill="currentColor" stroke="none" d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4z"/>', '#d92020'],
   treatment: ['Treatment Plant', '#0c8599', '<path d="M8 1.500c2.500 3 4.300 5.200 4.300 7.800a4.300 4.300 0 0 1-8.600 0C3.700 6.700 5.500 4.500 8 1.500zM5.800 9.600c.8-.8 1.500-.8 2.200 0s1.400.8 2.200 0"/>'],
+};
+const SEAL_TEXT = { // what the card says of each (1.10): a first wording, Ricardo adjusts it
+  badland: 'Keeps this land from turning into a badland.', fire: 'Protects a settle from a fire.', quake: 'Protects this cell from an earthquake.', tornado: 'Protects this cell from a tornado.',
+  security: 'Protects a settle from vandals.', critter: "Protects this cell from a critter's attack.", poverty: 'When the settle becomes poor, it gives back part of its price.',
+  health: 'A soldier that falls stands up again.', treatment: 'The settle takes nothing from the land.',
 };
 let seals = new Map(); // 'i,j' → { kind: { n: quarters left, paid } }
 const cloneSeals = (m) => new Map([...m].map(([k, o]) => [k, Object.fromEntries(Object.entries(o).map(([kind, x]) => [kind, { ...x }]))]));
@@ -3306,16 +3313,31 @@ let chartLock = null; // 'i,j' of that district, or null
 const cardKey = () => chartLock || selSettle;
 const cardCell = () => chartLock ? chartLock.split(',').map(Number) : selectedCell();
 const cardSettle = () => { const c = cardCell(); return c ? settleOn(...c) : null; };
-let cardShut = false; // its X (1.07): the card is closed and the cell stays selected, until another one is, or this one is tapped again
+// The tabs of a cell (1.10): the Cell View first, then what only that kind of settle has. To give another one its own: a line here, its
+// markup, and what the class of its name shows and hides. [name, title, who has it]
+const CARD_TABS = [['chart', 'Investment Chart', (e) => isDistrict(e)]];
+let cardTab = 'cell'; // or the name of a tab
+let sealOpen = null; // the kind of the Seal that is seen closely (1.10), or null
 const phoneUi = window.matchMedia('(max-width: 640px), (max-height: 460px)');
-function shutCard() { // a locked chart is let go
-  chartLock = null; cardShut = true;
+const cardFolded = () => $('cellView').classList.contains('folded');
+// Folding (1.10): only the name stays. On a phone one of the two cards is open at a time, and both can be folded.
+function foldCard(on) {
+  sealOpen = null;
+  setFolded($('cellView'), on);
+  if (!on && phoneUi.matches) setFolded($('histCard'), true);
   updateCellView();
+}
+phoneUi.addEventListener('change', () => { if (phoneUi.matches && !cardFolded()) setFolded($('histCard'), true); });
+function openTab(name) {
+  const was = cardTab;
+  cardTab = name;
+  foldCard(false);
+  if (name !== was && name === 'chart') uncoverCell(true); // the camera goes to its cell
 }
 function toggleChartLock() {
   const key = chartLock;
   chartLock = key ? null : selSettle;
-  if (key) selectSettle(key); // the card stays where it was
+  if (key) { selectSettle(key); cardTab = 'chart'; } // the card stays where it was
   updateCellView();
 }
 // The highlight sits on the settle's flat top (it follows terrain edits: called from rebuildSettles).
@@ -3336,9 +3358,12 @@ function placeSelSettle() {
   setPositions(selSettleLine, new Float32Array([x0, y, z0, x1, y, z0, x1, y, z0, x1, y, z1, x1, y, z1, x0, y, z1, x0, y, z1, x0, y, z0]));
 }
 function selectSettle(key) {
-  if (key === selSettle) { if (cardShut && key) { cardShut = false; updateCellView(); } return; }
-  selSettle = key; cardShut = false;
-  if (key && phoneUi.matches && !chartLock) setFolded($('histCard'), true); // there the open History hides the rest of the card
+  if (key === selSettle) { if (key && cardFolded()) foldCard(false); return; }
+  selSettle = key;
+  if (!chartLock) { // a cell opens on its Cell View, unfolded
+    cardTab = 'cell'; sealOpen = null;
+    if (key) { setFolded($('cellView'), false); if (phoneUi.matches) setFolded($('histCard'), true); }
+  }
   selTried = false;
   placeSelSettle();
   updateCellView();
@@ -3437,27 +3462,73 @@ function cvStars(e) {
 // The Seals of a cell: what it owns, always, and what is for sale there.
 function cvSeals(cell) {
   const box = $('cvSeals'), own = cell ? seals.get(`${cell[0]},${cell[1]}`) || {} : {}, sale = cell ? sealsFor(...cell) : [];
-  const list = Object.keys(SEALS).filter((k) => own[k] || sale.includes(k)).map((k) => [k, own[k] ? own[k].n : 0, own[k] ? '' : sealPrice(...cell, k)]);
+  const list = Object.keys(SEALS).filter((k) => own[k] || sale.includes(k)).map((k) => [k, own[k] ? own[k].n : 0]);
   const key = JSON.stringify(list);
   box.hidden = !list.length;
   if (box.dataset.key === key) return;
   box.dataset.key = key;
-  box.replaceChildren(...list.map(([k, n, price]) => {
+  box.replaceChildren(...list.map(([k, n]) => {
     const b = document.createElement('button'), [name, , , glyph] = SEALS[k];
     b.className = `seal-slot${n ? ' own' : ''}${n && glyph ? ' white' : ''}`; b.dataset.seal = k;
-    b.setAttribute('aria-label', n ? `${name}: ${n} of ${SEAL_USES} left` : `${name}: ${price} richness points from the vault`);
-    b.innerHTML = `${sealDisc(k, n)}<b>${price}</b>`;
+    b.setAttribute('aria-label', n ? `${name}: active` : name);
+    b.innerHTML = sealDisc(k, n);
     return b;
   }));
 }
-function tapSeal(kind) {
-  const c = cardCell(), b = $('cvSeals').querySelector(`[data-seal="${kind}"]`);
-  if (!c || !b || sealAt(...c, kind)) return;
+// One Seal, closely (1.10): a tap on any of them opens it, and the price is paid here. An owned one says Active.
+function cvSealView(cell) {
+  const box = $('cvSealView');
+  if (sealOpen && !sealAt(...cell, sealOpen) && !sealsFor(...cell).includes(sealOpen)) sealOpen = null; // it is no longer for sale there
+  $('cellView').classList.toggle('seal-open', !!sealOpen);
+  box.hidden = !sealOpen;
+  if (!sealOpen) { box.dataset.key = ''; return; }
+  const kind = sealOpen, n = sealAt(...cell, kind)?.n || 0, price = sealPrice(...cell, kind), key = `${cell}|${kind}|${n}|${n || price}`;
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  const [name, , , glyph] = SEALS[kind], pic = box.querySelector('.sv-pic'), buy = box.querySelector('.sv-buy');
+  box.setAttribute('aria-label', name);
+  pic.className = `sv-pic${n ? ' own' : ''}${n && glyph ? ' white' : ''}`; pic.innerHTML = sealDisc(kind, n);
+  box.querySelector('.sv-name').textContent = name.replace(/ Seal$/, '');
+  box.querySelector('.sv-text').textContent = SEAL_TEXT[kind];
+  buy.classList.toggle('active', !!n); buy.disabled = !!n;
+  buy.innerHTML = n ? 'Active' : `${price}<span class="rich-icon"></span>`;
+  buy.setAttribute('aria-label', n ? 'Active' : `Buy it: ${price} richness points from the vault`);
+}
+function tapSeal(kind) { // the card keeps its height, so nothing moves under the finger
+  const card = $('cellView'), box = $('cvSealView'), high = card.offsetHeight;
+  sealOpen = kind; box.style.minHeight = '';
+  updateCellView();
+  const less = high - card.offsetHeight;
+  if (sealOpen && less > 0) box.style.minHeight = `${box.offsetHeight + less}px`;
+}
+function shutSeal() { if (sealOpen) { sealOpen = null; updateCellView(); } }
+function tapBuy() {
+  const c = cardCell(), kind = sealOpen, buy = $('cvSealView').querySelector('.sv-buy');
+  if (!c || !kind || sealAt(...c, kind)) return;
   const price = sealPrice(...c, kind);
-  if (buySeal(...c, kind)) { if (!document.hidden) flyFromVault(price, c, 3, '', $('cvSeals').querySelector(`[data-seal="${kind}"]`)); return; }
+  if (buySeal(...c, kind)) { if (!document.hidden) flyFromVault(price, c, 3, '', $('cvSealView').querySelector('.seal-disc')); return; }
   if (price <= vault) return;
   $('vault').animate([{ color: '#e03131', transform: 'scale(1)' }, { color: '#e03131', transform: 'scale(1.18)' }, { color: '#e03131', transform: 'scale(1)' }], { duration: 420, iterations: 2 }); // it cannot be paid
-  b.animate([{ opacity: 1 }, { opacity: 0.15 }, { opacity: 1 }], { duration: 280, iterations: 3 });
+  buy.animate([{ background: '#e03131', color: '#fff' }, { background: '#fff', color: '#e03131' }], { duration: 280, iterations: 3 });
+}
+// The tabs: only on a settle that has one of its own. Under attack, the first one blinks red: the others do not tell it.
+function cvTabs(e, atk) {
+  const list = CARD_TABS.filter(([, , has]) => has(e)), box = $('cvTabs');
+  if (cardTab !== 'cell' && !list.some(([name]) => name === cardTab)) cardTab = 'cell';
+  box.hidden = !list.length;
+  for (const [name] of CARD_TABS) $('cellView').classList.toggle(name, cardTab === name);
+  if (cardTab !== 'cell') sealOpen = null;
+  const key = JSON.stringify([e && list.length ? ageLabel(settleStage(e), e.mil, e.res) : '', list.map(([name]) => name), cardTab, atk]);
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  if (!list.length) { box.replaceChildren(); return; }
+  box.replaceChildren(...[['cell', ageLabel(settleStage(e), e.mil, e.res)], ...list].map(([name, title]) => {
+    const b = document.createElement('button');
+    b.setAttribute('role', 'tab'); b.dataset.tab = name; b.textContent = title;
+    b.setAttribute('aria-selected', String(cardTab === name));
+    if (name === 'cell' && atk) { b.className = 'attack'; b.setAttribute('aria-label', `${title}, under attack`); }
+    return b;
+  }));
 }
 // What a military settle lacks to do its work (0.94): ammunition for a Watch Tower, a platoon or a helicopter for a facility with none out.
 const UNIT_NAMES = { soldiers: 'platoon', heli: 'helicopter' };
@@ -3501,12 +3572,14 @@ function updateCellView() {
   const box = $('cellView');
   if (chartLock && !isDistrict(cardSettle())) chartLock = null; // the district is gone: there is no chart to keep
   if (selSettle && (tool !== 'cell' || !selectedCell())) { selSettle = null; placeSelSettle(); requestRender(); } // another mode, or the cell left the grid (density)
-  const cell = tool === 'cell' && !cardShut ? cardCell() : null;
-  document.body.classList.toggle('chart-open', !!cell && isDistrict(cardSettle()));
+  const cell = tool === 'cell' ? cardCell() : null;
   box.hidden = $('cellSide').hidden = !cell;
   if (!cell) { cvShown = { key: '', frac: 0 }; cvHistKey = ''; return; }
   $('cvCoord').textContent = `${cell[0]}, ${cell[1]}`;
-  const e = cardSettle();
+  const e = cardSettle(), atk = !!e && !!attackedBy(e);
+  $('cvAtk').hidden = !atk;
+  cvTabs(e, atk);
+  cvSealView(cell);
   cvMilitary(e);
   cvNext(e);
   cvStars(e);
@@ -3532,8 +3605,7 @@ function updateCellView() {
   const r = richAt(e.cell[0], e.cell[1]), st = settleStage(e);
   cvPills(r, healPrice(st, e.mil, e.res), evolvePrice(st, e.mil, e.res));
   actsRow();
-  const atk = !!attackedBy(e);
-  $('cvAge').textContent = ageLabel(st, e.mil, e.res) + (e.mil && st === 0 && r <= 0 ? ' · abandoned' : '') + (atk ? ' · under attack' : '');
+  $('cvAge').textContent = ageLabel(st, e.mil, e.res) + (e.mil && st === 0 && r <= 0 ? ' · abandoned' : '');
   $('cvAge').classList.toggle('attack', atk);
   $('cvClockFill').classList.toggle('attack', atk);
   const frac = isDistrict(e) ? Math.min(1, market.t / SETTLE_STAGE_SECONDS) : rolledNow.has(e) ? 1 : Math.min(1, (e.age || 0) / SETTLE_STAGE_SECONDS);
@@ -3647,7 +3719,7 @@ function investIn(e, key, tick = Math.max(0, market.points.length - 1)) { // tic
   save(); requestRender();
   return bet;
 }
-const betFrame = (b) => tool === 'cell' && cardKey() === `${b.cell}` && !$('cellView').hidden ? $('cvDots').querySelector(`[data-bet="${b.tick}"]`) : null; // on the open card, or null
+const betFrame = (b) => tool === 'cell' && cardKey() === `${b.cell}` && !$('cellView').hidden && cardTab === 'chart' && !cardFolded() ? $('cvDots').querySelector(`[data-bet="${b.tick}"]`) : null; // on the open card, or null
 const blinkRed = (el) => el.animate([{ boxShadow: '0 0 0 0 rgba(224, 49, 49, 0)' }, { boxShadow: '0 0 0 4px rgba(224, 49, 49, 0.9)' }, { boxShadow: '0 0 0 0 rgba(224, 49, 49, 0)' }], { duration: 320, iterations: 2 });
 function payBet(b) {
   const cell = b.cell, e = settleOn(...cell), worth = b.worth, won = b.won = b.roll >= b.mark, rich = richAt(...cell), had = vault, got = broker;
@@ -3727,13 +3799,14 @@ let boardKey = '';
 function cvBoard(e) {
   const on = isDistrict(e);
   $('cellView').classList.toggle('market', on);
-  $('cvRisk').hidden = $('cvSectors').hidden = $('cvChart').hidden = $('cvLock').hidden = !on;
+  const seen = on && cardTab === 'chart';
+  $('cvRisk').hidden = $('cvSectors').hidden = $('cvChart').hidden = $('cvLock').hidden = !seen;
   if ($('cvLock').getAttribute('aria-pressed') !== String(!!chartLock)) {
     const b = $('cvLock');
     b.setAttribute('aria-pressed', String(!!chartLock));
     b.innerHTML = chartLock ? BET_LOCK : OPEN_LOCK;
   }
-  if (!on) { boardKey = boardCell = ''; return; }
+  if (!seen) { boardKey = boardCell = ''; return; }
   if (!market.points.length) marketPoint();
   const play = showing(e.cell), points = play ? market.show.points : market.points, bets = play ? showOf(e.cell) : market.bets.filter((b) => `${b.cell}` === `${e.cell}`);
   const risk = marketRisk(), wait = play || !!betHere(e.cell) || !!attackedBy(e) || vault < INVEST_FEE, key = JSON.stringify([`${e.cell}`, market.clock, play, points, market.dir, risk, bets, wait]);
@@ -3842,6 +3915,7 @@ const URBAN = {
   ],
 };
 const BADLAND_ICON = '<path d="M1.500 13.800h13M8 13.800V6.200M8 9.800 4.600 6.600M8 8 11.600 4.600M8 6.200 6.800 2.600M4.600 6.600V4.200M11.600 4.600l1.900.3"/>'; // a dead tree
+const SMOG_ICON = '<path fill="currentColor" d="M4.6 9.500a2.700 2.700 0 0 1-.2-5.400 3.700 3.700 0 0 1 7-.6 3 3 0 0 1 .3 6z"/><path d="M2.500 12h7M12 12h1.500M5 14.500h7.500"/>';
 let urbanKey = '';
 function updateUrbanUI() {
   const box = $('urban');
@@ -3849,12 +3923,12 @@ function updateUrbanUI() {
   if (box.hidden) return;
   const n = { civ: Array(7).fill(0), mil: Array(7).fill(0) };
   for (const e of entities) if (e.type === 'settle' && !e.res) n[e.mil ? 'mil' : 'civ'][settleStage(e)]++;
-  const bad = badlandCount(), res = entities.filter(isReservoir).length, key = JSON.stringify([n, bad, res]);
+  const bad = badlandCount(), res = entities.filter(isReservoir).length, key = JSON.stringify([n, bad, res, pollution]);
   if (key === urbanKey) return;
   urbanKey = key;
-  const spot = (name, icon, v) => `<span class="urban-spot${v ? '' : ' none'}" role="img" aria-label="${name}: ${v}" title="${name}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><b>${v.toLocaleString('en-US')}</b></span>`;
+  const spot = (name, icon, v, id = '') => `<span class="urban-spot${v ? '' : ' none'}"${id ? ` id="${id}"` : ''} role="img" aria-label="${name}: ${v}" title="${name}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg><b${id ? ` id="${id}Value"` : ''}>${v.toLocaleString('en-US')}</b></span>`;
   const strip = (row) => `<div class="urban-row ${row}">${URBAN[row].filter(([st]) => n[row][st] || ageOpen(st, row === 'mil')).map(([st, name, icon]) => spot(name, icon, n[row][st])).join('')}</div>`;
-  box.innerHTML = `${strip('civ')}<div class="urban-line">${strip('mil')}<div class="urban-row land">${res ? spot('Reservoirs', PINES, res) : ''}${spot('Badlands', BADLAND_ICON, bad)}</div></div>`;
+  box.innerHTML = `${strip('civ')}<div class="urban-line">${strip('mil')}<div class="urban-row land">${res ? spot('Reservoirs', PINES, res) : ''}${spot('Badlands', BADLAND_ICON, bad)}${spot('Pollution', SMOG_ICON, pollution, 'pollution')}</div></div>`; // Pollution (0.33): the settles hit by corporate smog so far
 }
 // Collected richness flies to the vault (0.35; cubes since 0.47, they were numbers): a stream of richness cubes, one a
 // point up to CHAIN_MAX, and the vault's total climbs as each lands. Only for show: `vault` already holds the points.
@@ -4034,10 +4108,11 @@ function drawAgeRow() {
 addEventListener('resize', () => { if (ageShown && !$('ageRow').hidden) drawAgeRow(); });
 // On a phone the bar is as wide as the screen allows (1.07), and on its side as far as the card: a million people fits.
 function fitHud() {
-  const hud = $('hud'), w = hud.offsetWidth;
+  const hud = $('hud'), w = hud.offsetWidth, low = (id, name) => { const b = $(id).getBoundingClientRect(); if (b.height) document.body.style.setProperty(name, `${Math.ceil(b.bottom)}px`); };
   if (!CITY || !phoneUi.matches || !w) return;
   const room = innerWidth <= 640 ? innerWidth - 18 : innerWidth < 740 ? innerWidth - 28 : innerWidth - 332;
   hud.style.setProperty('--hud-fit', Math.min(0.78, room / w).toFixed(3));
+  low('hud', '--hud-low'); low('urban', '--info-low'); // what stands under them (1.10)
 }
 function updatePopulationUI() {
   updateUrbanUI();
@@ -4053,8 +4128,6 @@ function updatePopulationUI() {
     $('vaultValue').textContent = landed('vault', vault); $('brokerValue').textContent = landed('broker', broker);
     $('broker').classList.toggle('none', !broker); $('broker').setAttribute('aria-label', `Broker: ${nf(broker)}. Send it to the vault`);
   }
-  $('pollution').hidden = box.hidden;
-  if (!box.hidden) { $('pollutionValue').textContent = pollution.toLocaleString('en-US'); $('pollution').classList.toggle('none', !pollution); }
 }
 let budgetShown = 0;
 function updateBudgetUI() {
@@ -6840,7 +6913,7 @@ function startFaceDrag(e) {
     const c = p.list[0] >> 1, i = c % N, j = Math.floor(c / N), key = `${i},${j}`;
     if (key !== selSettle) selectSettle(key);
     else if (!hasEntity(i, j) && !selTried) { selTried = true; if (!isPoor(i, j)) addSettleAt(i, j); else if (!healCell(i, j)) blinkCells([[i, j]]); placeSelSettle(); updateCellView(); requestRender(); }
-    else selectSettle(cardShut ? key : null); // closed with its X: the tap opens it again
+    else selectSettle(cardFolded() ? key : null); // folded: the tap unfolds it
     hoverFaces = [];
     placeFaceOverlays();
     updateHover(e); // the cursor follows the next step
@@ -6849,7 +6922,7 @@ function startFaceDrag(e) {
   }
   if (tool === 'cell') {
     const c = p.list[0] >> 1, key = `${c % N},${Math.floor(c / N)}`;
-    if (key === selSettle) { selectSettle(cardShut ? key : null); idlePress = true; return; } // a second click on the selected settle closes the Cell View
+    if (key === selSettle) { selectSettle(cardFolded() ? key : null); idlePress = true; return; } // a second click on the selected settle closes the Cell View
     selectSettle(hasEntity(c % N, Math.floor(c / N)) ? key : null);
   }
   if (tool === 'cell' && selSettle) { idlePress = true; return; } // a click on a settle selects it (Cell View)
@@ -7401,17 +7474,18 @@ function touchZoom(f) { // at once (a pinch follows the fingers): same camera pl
 // On a phone the card can open over the very cell that was tapped (1.07): the view slides until the cell is beside the card. Only when
 // its middle is covered: a second tap on the same place would touch the card, not the cell.
 let slideRun = 0;
-function uncoverCell() {
-  const side = $('cellSide'), cell = selectedCell();
-  if (!phoneUi.matches || !cell || side.hidden || chartLock) return;
+function uncoverCell(focus = false) { // focus (1.10): on every screen, to the middle of what the cards leave free
+  const side = $('cellSide'), cell = focus ? cardCell() : selectedCell();
+  if (!cell || side.hidden || !focus && (!phoneUi.matches || chartLock)) return;
   const box = canvas.getBoundingClientRect(), cam = viewCam(), mid = new THREE.Vector3();
   cam.updateMatrixWorld();
   for (const v of settleCorners(...cell)) mid.addScaledVector(vertexPos(v, tmpC), 0.25);
   const p = mid.clone().project(cam), x = box.left + ((p.x + 1) / 2) * box.width, y = box.top + ((1 - p.y) / 2) * box.height;
   const cards = [...side.querySelectorAll('.card')].map((c) => c.getBoundingClientRect()).filter((r) => r.width);
   const left = Math.min(...cards.map((r) => r.left)), top = Math.min(...cards.map((r) => r.top)), low = Math.max(...cards.map((r) => r.bottom));
-  if (x < left || y < top || y > low) return;
-  const upright = innerWidth <= 640, tx = upright ? x : left - 60, ty = upright ? Math.max(120, top - 45) : y;
+  if (!focus && (x < left || y < top || y > low)) return;
+  const upright = innerWidth <= 640, roof = Math.max($('hud').getBoundingClientRect().bottom, CITY && upright ? $('urban').getBoundingClientRect().bottom : 0);
+  const tx = focus ? (upright ? innerWidth : left) / 2 : upright ? x : left - 60, ty = focus ? (roof + (upright ? top : innerHeight)) / 2 : upright ? Math.max(roof + 25, top - 45) : y;
   const ray = new THREE.Raycaster();
   ray.setFromCamera(new THREE.Vector2(((tx - box.left) / box.width) * 2 - 1, 1 - ((ty - box.top) / box.height) * 2), cam);
   const q = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -mid.y), new THREE.Vector3());
@@ -7430,7 +7504,7 @@ function uncoverCell() {
 }
 function touchTap(x, y, id) {
   const e = { clientX: x, clientY: y, button: 0, shiftKey: false, pointerId: id, pointerType: 'touch' };
-  const was = $('cellSide').hidden ? null : selSettle;
+  const was = $('cellSide').hidden || cardFolded() ? null : selSettle;
   startFaceDrag(e);
   if (selSettle && selSettle !== was) uncoverCell();
   idlePress = false;
@@ -7708,7 +7782,11 @@ $('cvRichBtn').addEventListener('click', () => {
 });
 $('broker').addEventListener('click', emptyBroker);
 $('cvLock').addEventListener('click', toggleChartLock);
-$('cvClose').addEventListener('click', shutCard);
+$('cvFold').addEventListener('click', () => foldCard(!cardFolded()));
+$('cvTabs').addEventListener('click', (ev) => { const b = ev.target.closest('button'); if (b) openTab(b.dataset.tab); });
+$('cellView').querySelector('.cv-name').addEventListener('click', () => { if (cardFolded()) foldCard(false); else shutSeal(); });
+$('cvSealView').querySelector('.sv-back').addEventListener('click', shutSeal);
+$('cvSealView').querySelector('.sv-buy').addEventListener('click', tapBuy);
 $('cvSeals').addEventListener('click', (ev) => { const b = ev.target.closest('.seal-slot'); if (b) tapSeal(b.dataset.seal); });
 $('cvHeal').addEventListener('click', () => { const c = cardCell(); if (c && isPoor(c[0], c[1])) healCell(c[0], c[1]); });
 $('cvGive').addEventListener('click', () => giveRichness(cardSettle()));
@@ -7831,7 +7909,8 @@ setFolded($('histCard'), phoneUi.matches || !loadUi().history);
 $('histCard').querySelector('.card-head').addEventListener('click', () => {
   const open = $('histCard').classList.contains('folded');
   setFolded($('histCard'), !open);
-  if (!phoneUi.matches) saveUi({ history: open });
+  if (phoneUi.matches) { sealOpen = null; setFolded($('cellView'), open); updateCellView(); } // one at a time: closing it brings the card back
+  else saveUi({ history: open });
 });
 $('showWire').addEventListener('change', (e) => { wire.visible = e.target.checked; requestRender(); });
 $('showPoints').addEventListener('change', applyModeLook); // the dots stay hidden in Face / Cell
@@ -8547,11 +8626,12 @@ document.addEventListener('pointerdown', (e) => { if (!e.target.closest('#tagPic
 // ----- ADD panel (Cell mode) -----
 function closeEntityList() { $('entityPick').classList.remove('open'); $('entityBtn').setAttribute('aria-expanded', 'false'); }
 $('rebirthBtn').addEventListener('click', () => { rebirth(); $('rebirthBtn').blur(); });
-// City Builder column: Build / Demolish modes, Rebirth, Center the view, Fullscreen (browsers allow fullscreen only from a tap or click;
+// City Builder: Demolish on the screen; in the settings Undo, Redo, Rebirth, Center the view, Fullscreen (browsers allow fullscreen only from a tap or click;
 // iPhone Safari has none, so the button hides there and the home-screen app opens without the address bar instead)
-for (const b of $('cityTools').querySelectorAll('[data-tool]')) b.addEventListener('click', () => { setTool(b.dataset.tool); b.blur(); });
-$('centerBtn').addEventListener('click', () => { resetView(); $('centerBtn').blur(); });
-$('cityRebirthBtn').addEventListener('click', () => { rebirth(); $('cityRebirthBtn').blur(); });
+for (const b of $('cityTools').querySelectorAll('[data-tool]')) b.addEventListener('click', () => { setTool(b.dataset.tool === tool ? 'cell' : b.dataset.tool); b.blur(); });
+if (CITY) $('setTools').prepend(undoBtn, redoBtn); // Undo and Redo leave the menu open, to use them several times
+$('centerBtn').addEventListener('click', () => { resetView(); closeMenus(); });
+$('cityRebirthBtn').addEventListener('click', () => { rebirth(); closeMenus(); });
 {
   const root = document.documentElement, fsBtn = $('fullscreenBtn');
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -8560,7 +8640,7 @@ $('cityRebirthBtn').addEventListener('click', () => { rebirth(); $('cityRebirthB
   const sync = () => { const on = !!fsEl(); fsBtn.setAttribute('aria-pressed', String(on)); fsBtn.title = on ? 'Leave fullscreen' : 'Fullscreen'; };
   document.addEventListener('fullscreenchange', sync); document.addEventListener('webkitfullscreenchange', sync);
   fsBtn.addEventListener('click', async () => {
-    fsBtn.blur();
+    closeMenus();
     try {
       if (fsEl()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       else await (root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen());
@@ -9126,7 +9206,7 @@ function resize() {
   requestRender();
 }
 new ResizeObserver(resize).observe(viewport);
-new ResizeObserver(fitHud).observe($('hud'));
+{ const seen = new ResizeObserver(fitHud); seen.observe($('hud')); seen.observe($('urban')); }
 addEventListener('resize', fitHud);
 
 // ---------- start ----------
@@ -9150,7 +9230,7 @@ resize();
 
 // Small handle for automated checks.
 window.terrainBuilder = {
-  get seals() { return seals; }, SEALS, SEAL_USES, SEAL_BACK, SEAL_PRICE, sealsFor, sealPrice, sealAt, buySeal, useSeal, tapSeal, sealsState, buryIn, combat, yellowBurns, addRichness, undo, redo,
+  get seals() { return seals; }, SEALS, SEAL_USES, SEAL_BACK, SEAL_PRICE, sealsFor, sealPrice, sealAt, buySeal, useSeal, tapSeal, tapBuy, shutSeal, SEAL_TEXT, get sealOpen() { return sealOpen; }, get cardTab() { return cardTab; }, openTab, foldCard, sealsState, buryIn, combat, yellowBurns, addRichness, undo, redo,
   RES_PRICE, RES_FULL, RES_LABELS, FIRE_SPREAD, reserveSettle, canReserve, isReservoir, isPosted, reservoirClock, reservoirFalls, protegesOf, critterGrudge, critterGaze, provoke, setFill(fn) { rollFill = fn || (() => RES_FULL - (Math.random() < 0.5 ? 1 : 0)); }, setTornado(fn) { rollTornado = fn || (() => 1 + Math.floor(planetRand() * 4)); }, HERO_SIZE,
   earnStar, towerAttack, TOWER_SAYS, towerShots, ageOpen, setAgesOpen(on) { agesOpen = on; urbanKey = ''; updateUrbanUI(); updateCellView(); },
   get N() { return N; }, SIZE, get H() { return H; }, camera, canvas, brush, get projection() { return projection; }, viewCam,
