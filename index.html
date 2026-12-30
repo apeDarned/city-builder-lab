@@ -325,27 +325,25 @@
     -webkit-mask: linear-gradient(90deg, #000 calc(100% - 3px), transparent 0) 0 0 / calc((100% + 3px) / 4) 100%; mask: linear-gradient(90deg, #000 calc(100% - 3px), transparent 0) 0 0 / calc((100% + 3px) / 4) 100%; }
   #cvClockFill { height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0); transition: transform 0.25s linear; }
   #cvClockFill.snap, #cvChanceFill.snap { transition: none; }
-  /* TRIAL (branch chance-clock): the last tick is the d20, in the blue of Evolve. Its faces pass by while it fills and it rests on the one rolled */
+  /* TRIAL (branch chance-clock): the last tick is the d20, in the clock's orange (blue at first: #2bb5ec, idle #c3e6f6, turn #79c3e4, glow #7ddcff). Its faces pass by while it fills and it rests on the one rolled */
   #cvBar { position: relative; }
-  #cvChance { position: absolute; right: 0; top: 50%; width: calc((100% + 3px) / 4 - 3px); height: 22px; margin-top: -11px; border-radius: 7px; overflow: hidden; background: #c3e6f6; color: #fff; pointer-events: none; }
+  #cvChance { --on: var(--accent); --glow-on: #ffab5e; position: absolute; right: 0; top: 50%; width: calc((100% + 3px) / 4 - 3px); height: 14px; margin-top: -7px; border-radius: 0 7px 7px 0; overflow: hidden; background: rgba(23, 64, 107, 0.13); color: #fff; pointer-events: none; }
   #cvChance[hidden] { display: none; }
-  #cvBar:has(#cvChance:not([hidden])) { margin: 4px 0; }
-  #cvBar:has(#cvChance:not([hidden])) #cvClock { clip-path: inset(0 calc((100% + 3px) / 4) 0 0); } /* its own fourth part stays under the blue one */
-  #cvChance.turn { background: #79c3e4; } /* dark enough for the white faces */
-  #cvChanceFill { position: absolute; inset: 0; background: #2bb5ec; transform-origin: left center; transform: scaleX(0); transition: transform 0.25s linear; }
+  #cvBar:has(#cvChance:not([hidden])) #cvClock { clip-path: inset(0 calc((100% + 3px) / 4) 0 0); } /* its own fourth part stays under this one */
+  #cvChanceFill { position: absolute; inset: 0; background: var(--on); transform-origin: left center; transform: scaleX(0); transition: transform 0.25s linear; }
   #cvChanceFaces { position: absolute; left: 0; right: 0; top: 0; }
-  #cvChanceFaces svg { display: block; width: 100%; height: 22px; }
-  #cvChance.turn #cvChanceFaces { animation: cv-turn 3s linear infinite; } /* one round of the 20 faces in the tick */
+  #cvChanceFaces svg { display: block; width: 100%; height: 14px; }
+  #cvChance.turn #cvChanceFaces { animation: cv-turn 0.75s linear infinite; } /* four rounds of the 20 faces in the tick; faster, a face moves over half its height a frame and seems to go back */
   #cvChance.turn.still #cvChanceFaces { animation-play-state: paused; }
-  #cvChance.rest #cvChanceFaces { transform: translateY(-22px); }
+  #cvChance.rest #cvChanceFaces { transform: translateY(-14px); }
   #cvChance.rest.now #cvChanceFaces { animation: cv-rest 0.2s ease-out; }
-  #cvChance.up.now { animation: cv-up 0.28s ease-in-out 0.15s 2; }
+  #cvChance.up.now svg:last-child { animation: cv-up 0.28s ease-in-out 0.15s 2; } #cvChance.up.now #cvChanceFill { animation: cv-glow 0.28s ease-in-out 0.15s 2; } /* inside the tick: the clock keeps its shape */
   #cvChance.struck.now #cvChanceFill { animation: cv-struck 0.26s steps(1) 0.1s 3; }
-  @keyframes cv-turn { to { transform: translateY(-440px); } }
+  @keyframes cv-turn { to { transform: translateY(-280px); } }
   @keyframes cv-rest { from { transform: none; } }
-  @keyframes cv-up { 50% { transform: scale(1.22); } }
-  @keyframes cv-struck { 0% { background: #e03131; } 50% { background: #2bb5ec; } }
-  @media (prefers-reduced-motion: reduce) { #cvChance.turn #cvChanceFaces { visibility: hidden; } #cvChance, #cvChance #cvChanceFaces, #cvChance #cvChanceFill { animation: none !important; } #cvChance.struck #cvChanceFill { background: #e03131; } }
+  @keyframes cv-up { 50% { transform: scale(1.3); } } @keyframes cv-glow { 50% { background: var(--glow-on); } }
+  @keyframes cv-struck { 0% { background: #e03131; } 50% { background: var(--on); } }
+  @media (prefers-reduced-motion: reduce) { #cvChance.turn #cvChanceFaces { visibility: hidden; } #cvChance svg, #cvChance #cvChanceFaces, #cvChance #cvChanceFill { animation: none !important; } #cvChance.struck #cvChanceFill { background: #e03131; } }
   .menu .menu-title:disabled, .menu .menu-title:disabled:hover { opacity: 0.4; cursor: default; background: transparent; }
   .menu-title:disabled .menu-value { color: var(--muted); }
   /* bottom right, from the bottom up: title and version, the action buttons, the save name */
